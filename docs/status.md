@@ -8,6 +8,12 @@ The field setup uses a Seeed XIAO nRF52840 transmitter and a XIAO ESP32S3 gatewa
 
 The gateway is a custom LoRa-to-Wi-Fi gateway, not a LoRaWAN gateway. The `receiver` filenames are retained to avoid disrupting Arduino sketch names.
 
+## November 29, 2026 — Receiver reliability and storage
+
+The two receivers are being compared against the same field transmitter. After the November 24 software update on receiver 108 and later placement changes, the reference receiver logged all 96 reports over the displayed November 28 day. Receiver 109 has experienced intermittent misses. The Seeed 110061501 antenna is under comparison; historical SNR is needed to evaluate signal quality alongside RSSI and packet delivery.
+
+Revision 21 is a bench candidate for the existing ESP32S3 gateway. It records SNR per packet and adds archive management, free-space estimates, warnings, and opt-in retention. Browser/CSV tests and simulated retention checks passed. Full target compile, migration on hardware, persistence, retention and online catch-up checks remain pending. The field-tested Rev 20 is the baseline.
+
 ## Evidence and limits
 
 | Area | Evidence available | Still to establish |
@@ -34,7 +40,7 @@ The initial battery-only reading was recorded November 12, 2026, with a fully ch
 ## Next steps in order
 
 1. Verify the installed antenna assembly, enclosure label and host integration for the reference build. See [radio status](radio-status.md).
-2. Extend revision 20 checks for log retention, reliability and operation without an OLED.
+2. Validate Rev 21 compilation, CSV migration, SNR persistence, retention and catch-up on the spare receiver; compare matched sequences and antennas against Rev 20, then extend no-display checks.
 3. Calibrate/check the probe against an appropriate reference and keep bench/air data clearly marked.
 4. Track battery voltage and elapsed time until recharge before comparing battery-only and solar operation.
 5. Test weather protection, installation, range, restarts, router outages and storage limits.
