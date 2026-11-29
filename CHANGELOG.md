@@ -1,6 +1,15 @@
 # Changelog
 
+## 2026-11-29 — Gateway Rev 21 bench
+
+- Per-packet SNR CSV column, SNR history, selected-packet decoding margin, and period SNR statistics.
+- Storage utilization and recording-day estimates, warnings at 80%/90%, archive deletion, optional oldest-archive retention disabled by default, and protection during catch-up jobs.
+- Preserves pre-SNR CSV backup and accepts earlier log schemas. Existing saved-upload plans require a fresh check after migration.
+- Targets ESP32 4.0.0 and RadioLib 8.0.0. Dashboard and CSV tests and simulated retention passed; full board compilation and hardware validation pending.
+
 ## Current firmware
+
+- **Gateway Rev 21:** Bench candidate; see the dated entry above.
 
 - **Gateway Rev 20:** Local logging with optional SH1106 and invitation-only website reporting. Adds interrupted-write recovery and upload retries. The reporting gateway has been field-tested. Hardware testing without an OLED remains open.
 - **Transmitter Rev 3:** Rediscovers a probe after an invalid reading, attempts radio sleep after initialization/configuration errors and retries boot-ID generation after an RNG timeout. The packet format and cadence match Rev 2. Build and simulated checks passed. Hardware testing remains open.
