@@ -6,7 +6,7 @@ A remote temperature probe, a low-power LoRa transmitter, and a Wi-Fi gateway wi
 
 I’m building this to collect real water temperatures for long-term observations. The Seeed transmitter and gateway are in an initial field trial. The transmitter has been running on a 3,000 mAh battery since November 13. On November 18, it was still reporting around 3.98 V. The recharge interval is still unknown. Solar power is being tested. Automatic website reporting is running in an invitation-only production pilot.
 
-**Current stage: initial field trial.** Seeed confirmed the fixed-channel LoRa profile is within the Wio-SX1262 DTS module grant. The antenna assembly, enclosure labeling and finished-host emissions checks are tracked in [radio status](docs/radio-status.md).
+**Current stage (November 29, 2026): field trial and receiver reliability testing.** Seeed confirmed the fixed-channel LoRa profile is within the Wio-SX1262 DTS module grant. The antenna assembly, enclosure labeling and finished-host emissions checks are tracked in [radio status](docs/radio-status.md).
 
 [Project journal](https://thesouthernbluegill.com/observations/projects/water-temperature-logger/) · [Get started](docs/getting-started.md) · [Wiring](docs/hardware.md) · [Status and next steps](docs/status.md)
 
@@ -32,6 +32,12 @@ The field gateway is running revision 20 in the invitation-only production pilot
 
 Revision 20 firmware is publicly available. Access to online reporting is invitation-only. See the [project journal](https://thesouthernbluegill.com/observations/projects/water-temperature-logger/) for setup and pilot details.
 
+## November 29 — Gateway Revision 21 bench build
+
+Two receivers are listening to the same pond transmitter in Tupelo. The November 24 receiver library update and subsequent placement changes improved reception; the reference receiver recorded a complete 96-report day on November 28. The second receiver is being compared with a Seeed 110061501 antenna. A single RSSI reading is insufficient to establish antenna performance, and Rev 20 retained only the latest SNR.
+
+Rev 21 records per-packet SNR, adds historical SNR graphs, selected-packet decoding margins and period statistics. It also adds storage estimates, warnings at 80% and 90%, individual archive deletion and optional oldest-archive retention (off by default). Active logs and archives needed for catch-up are protected. The migration retains the pre-SNR log; earlier readings have blank SNR. Dashboard, CSV and simulated retention checks passed; ESP32 compilation and device validation are pending. Rev 20 remains the field-tested reference.
+
 ## Choose your sketch
 
 Use **one gateway sketch**, plus the transmitter sketch. Open the `.ino` from its matching folder; do not combine the gateway versions in the same Arduino sketch.
@@ -39,6 +45,7 @@ Use **one gateway sketch**, plus the transmitter sketch. Open the `.ino` from it
 | Role / version | Hardware | Source |
 |---|---|---|
 | Gateway, **revision 20** | XIAO ESP32S3 + matching B2B Wio-SX1262, with or without an SH1106 OLED | [Revision 20 sketch](firmware/gateway/receiver_logger_pairing/receiver_logger_pairing.ino) |
+| Gateway, **revision 21 bench** | Same gateway hardware; ESP32 4.0.0, RadioLib 8.0.0 | [Revision 21 sketch](firmware/gateway-rev21-bench/receiver_logger_pairing/receiver_logger_pairing.ino) |
 | Transmitter, **revision 3** | XIAO nRF52840 + through-hole Wio-SX1262 + one DS18B20 | [Transmitter sketch](firmware/transmitter/xmiter_nrf52840/xmiter_nrf52840.ino) |
 
 Revision 20 detects the optional SH1106 at startup. With no OLED attached, it continues logging and skips the display and its weather worker. The Rev 20 sketch uses RadioLib 7.1.2, U8g2 2.36.17, and ArduinoJson 7.4.2 for either hardware setup. Before updating an existing gateway, export its CSV, keep its partition layout, and disable **Erase All Flash Before Sketch Upload**. Rev 20 has been field-tested on the reporting gateway. No-display hardware validation is pending.
