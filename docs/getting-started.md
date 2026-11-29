@@ -7,6 +7,7 @@
 On GitHub, choose **Code → Download ZIP**, then extract it.
 
 - **Gateway Rev 20, with or without an SH1106:** [receiver_logger_pairing.ino](../firmware/gateway/receiver_logger_pairing/receiver_logger_pairing.ino)
+- **Gateway Rev 21 bench:** [receiver_logger_pairing.ino](../firmware/gateway-rev21-bench/receiver_logger_pairing/receiver_logger_pairing.ino) (target compilation and hardware validation pending)
 - **Transmitter Rev 3:** [xmiter_nrf52840.ino](../firmware/transmitter/xmiter_nrf52840/xmiter_nrf52840.ino)
 
 Open each sketch separately in Arduino IDE and keep the matching folder and file names.
@@ -39,6 +40,10 @@ The firmware uses **LittleFS** in that filesystem partition. Do not choose Maxim
 | Rev 20, with or without SH1106 | **RadioLib 7.1.2**, **U8g2 2.36.17**, **ArduinoJson 7.4.2** |
 
 WiFi, FS, LittleFS, Preferences, WebServer, SD, DNSServer, HTTPClient and WiFiClientSecure are supplied by the ESP32 core.
+
+### Gateway Rev 21 bench
+
+Use ESP32 core **4.0.0**, RadioLib **8.0.0**, U8g2 **2.36.19**, ArduinoJson **7.4.3**, and the same board, flash, partition and USB selections above. Export the current CSV and finish any saved-reading upload before upgrading; keep flash erase disabled. Start with the spare gateway and verify migration, SNR persistence and archive controls before extending the deployment.
 
 ### Transmitter
 
